@@ -28,7 +28,7 @@ public class OrderController {
 	}
 	
 	
-	@GetMapping("/prodcut")
+	@GetMapping()
 	public ResponseEntity<List<ProductEntity>> fetchAllProductDetails() {
 		
 		List<ProductEntity> allProduct = orderService.fetchAllProduct();
@@ -48,8 +48,8 @@ public class OrderController {
 	}
 	
 	@PostMapping("/product")
-	public ResponseEntity<String> savaProductDetails( @Validated @RequestBody ProductEntity orderEntity) {
-		String saveProduct = orderService.saveProduct(orderEntity);
+	public ResponseEntity<ProductEntity> savaProductDetails( @Validated @RequestBody ProductEntity orderEntity) {
+		ProductEntity saveProduct = orderService.saveProduct(orderEntity);
 		return ResponseEntity.status(HttpStatus.CREATED).body(saveProduct);
 	}
 	
@@ -60,5 +60,7 @@ public class OrderController {
 		return ResponseEntity.ok(deleteProduct);
 		
 	}
+	
+	
 
 }
