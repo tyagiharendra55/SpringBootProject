@@ -1,21 +1,44 @@
 package com.order.management.order_management.entity;
 
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(
+	    name = "products",
+	    indexes = {
+	        @Index(
+	            name = "idx_product_name",
+	            columnList = "product_name"
+	        ),
+	        @Index(
+	            name = "idx_product_quantity",
+	            columnList = "product_quantity"
+	        ),
+	        @Index(
+	            name = "idx_product_name_quantity",
+	            columnList = "product_name, product_quantity"
+	        )
+	    }
+	)
 public class ProductEntity {
 	
 	@Id
 	private Long productId;
+	@Column(name ="product_name")
 	private String productName;
-	private int productQuantity;
+	@Column(name = "product_quantity")
+	private Long productQuantity;
 	
 	public ProductEntity() {
 		
 	}
 
-	public ProductEntity(Long productId, String productName, int productQuantity) {
+	public ProductEntity(Long productId, String productName, Long productQuantity) {
 		super();
 		this.productId = productId;
 		this.productName = productName;
@@ -26,7 +49,7 @@ public class ProductEntity {
 		return productId;
 	}
 
-	public void setOrderId(Long productId) {
+	public void setProductId(Long productId) {
 		this.productId = productId;
 	}
 
@@ -38,11 +61,11 @@ public class ProductEntity {
 		this.productName = productName;
 	}
 
-	public int getProductQuantity() {
+	public Long getProductQuantity() {
 		return productQuantity;
 	}
 
-	public void setProductQuantity(int productQuantity) {
+	public void setProductQuantity(Long productQuantity) {
 		this.productQuantity = productQuantity;
 	}
 
